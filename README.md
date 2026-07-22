@@ -27,8 +27,7 @@ orquestador.py ── loop manual de Tool Use (claude-opus-4-8)
             → 1 reintento con feedback → plantilla de respaldo
 ```
 
-Detalle completo en [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md); plan de
-trabajo en [`docs/PLAN.md`](docs/PLAN.md); resultados de la auditoría de
+Detalle completo en [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md); resultados de la auditoría de
 testing en [`docs/REPORTE_TESTING_COMPLETO.md`](docs/REPORTE_TESTING_COMPLETO.md).
 
 ## Setup
