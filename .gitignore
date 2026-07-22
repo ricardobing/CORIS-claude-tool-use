@@ -1,0 +1,18 @@
+# Secretos — NUNCA commitear
+.env
+Api-claude.txt
+
+# Datos generados en runtime
+casos.json
+
+# Backups y temporales
+*.bak
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/

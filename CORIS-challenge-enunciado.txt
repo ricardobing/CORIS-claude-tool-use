@@ -1,0 +1,87 @@
+Challenge Técnico
+AI Automation Engineer
+Plazo de entrega: 48 horas desde la recepción | Modalidad: asincrónico
+Contexto del negocio
+Coris es una compañía de asistencia al viajero que opera en 6 países de Latinoamérica: Argentina, Colombia,
+Perú, Chile, Uruguay y Paraguay. Uno de los procesos más críticos del negocio es la gestión de solicitudes de
+asistencia médica: un viajero en el exterior reporta una emergencia, el equipo de operaciones coordina
+prestadores, autoriza procedimientos y emite las órdenes correspondientes.
+Actualmente, parte de ese flujo llega por email y por WhatsApp. El equipo de operaciones revisa cada mensaje
+manualmente, clasifica si es una solicitud nueva de asistencia, un seguimiento de un caso existente, o una
+consulta general — y actúa en consecuencia.
+Tu trabajo en este challenge es construir el núcleo de un agente que automatice esa clasificación y la primera
+respuesta.
+
+El challenge
+Objetivo
+Construir un agente funcional con Claude API (Tool Use) que reciba un mensaje de texto simulando una solicitud
+entrante de un viajero o prestador, lo clasifique, y ejecute la acción correspondiente según la categoría
+detectada.
+
+Categorías a detectar
+• SOLICITUD_NUEVA: el viajero reporta una emergencia o necesidad médica por primera vez
+• SEGUIMIENTO: consulta sobre un caso ya abierto (menciona número de caso, fecha previa, etc.)
+• PRESTADOR: mensaje de un médico u hospital consultando por cobertura o autorización
+• OTRO: cualquier mensaje que no encaje en las anteriores
+
+Herramientas (tools) que debe tener el agente
+El agente debe implementar al menos estas 3 tools con Claude API Tool Use:
+• clasificar_mensaje(texto) → retorna categoría + confianza + resumen en una línea
+◦ Lógica real de clasificación, no hardcodeada
+• registrar_caso(datos) → simula el registro de un caso nuevo
+◦ Puede ser un JSON guardado en archivo o dict en memoria
+
+◦ Debe generar un ID de caso simulado (ej: COR-2026-XXXX)
+• generar_respuesta(categoria, datos) → genera el mensaje de respuesta al viajero/prestador
+◦ La respuesta debe ser empática, en español, y diferenciada por categoría
+◦ Para SOLICITUD_NUEVA: confirmar recepción + indicar que un asesor se contacta en X minutos
+◦ Para SEGUIMIENTO: confirmar que se está revisando el caso
+◦ Para PRESTADOR: indicar que se verifica la cobertura
+
+Mensajes de prueba incluidos
+El agente debe procesar correctamente estos 4 casos sin intervención manual:
+1. &quot;Hola, soy Andrea Gómez, estoy en Madrid y tuve un accidente, necesito atención
+médica urgente&quot;
+2. &quot;Llamo por el caso COR-2026-0892 abierto el martes, quería saber si ya tienen al
+médico asignado&quot;
+3. &quot;Soy el Dr. Ramírez del Hospital Británico, tengo un paciente de ustedes, código
+póliza 77421&quot;
+4. &quot;Quisiera saber los países donde tienen cobertura para contratar un plan familiar&quot;
+
+Requisitos técnicos
+• Usar Claude API con Tool Use — no vale solo prompt sin tools
+• Lenguaje: Python 3.10+
+• El código debe correr con un solo comando: python agent.py
+• Incluir requirements.txt con las dependencias
+• README.md con instrucciones claras (setup, cómo pasar la API key, cómo correrlo)
+• La API key se debe leer desde variable de entorno ANTHROPIC_API_KEY — nunca hardcodeada
+
+Entregables
+• Repositorio en GitHub (puede ser privado — agregar al evaluador como colaborador)
+• Código funcionando con los 4 mensajes de prueba
+• Output por consola mostrando: mensaje recibido → tool llamada → respuesta generada
+• README con decisiones de diseño: ¿por qué estructuraste el agente así?
+⚠ No se evalúa la perfección del código. Se evalúa cómo pensás el problema, cómo estructurás
+el agente, y cómo manejás los casos borde.
+
+Lo que NO se pide
+• UI o frontend de ningún tipo
+• Base de datos real ni persistencia compleja
+
+• Integración con WhatsApp o email real
+• Tests unitarios (valorado pero no requerido)
+• Deploy en ningún servidor
+El foco es el agente y su lógica. Todo lo demás es ruido para este challenge.
+
+Lo que descarta automáticamente
+• Código que no corre al primer intento con las instrucciones del README
+• Agente que no usa Tool Use (solo prompt sin tools definidas)
+• API key hardcodeada en el código
+• README vacío o inexistente
+
+Cómo entregar
+Enviar al evaluador:
+• Link al repositorio GitHub con acceso de lectura
+• Confirmación de que el agente corre con los 4 mensajes de prueba
+Ante cualquier duda técnica sobre el enunciado, escribir directamente al evaluador. No se
+penaliza preguntar — se penaliza asumir y entregar algo que no responde al problema.
